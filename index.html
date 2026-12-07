@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt Doctor | AI Prompt Analyzer</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="#">
+            <span class="brand-icon">✦</span> Prompt Doctor
+        </a>
+        <span class="navbar-text text-light small">
+            AI Prompt Diagnostic Tool
+        </span>
+    </div>
+</nav>
+
+<!-- Header -->
+<header class="hero-section">
+    <div class="container text-center">
+        <span class="badge rounded-pill hero-badge mb-3">
+            PROMPT ENGINEERING TOOL
+        </span>
+        <h1>Make Every Prompt <span>Better.</span></h1>
+        <p>
+            Analyze your AI prompts, discover weaknesses, and improve
+            the quality of your instructions.
+        </p>
+    </div>
+</header>
+
+<main class="container my-5">
+
+    <!-- Sample Prompts -->
+    <section class="mb-4">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <span class="fw-semibold me-2">Try an example:</span>
+            <button class="btn btn-outline-secondary btn-sm" id="weakBtn">
+                Load Weak Prompt
+            </button>
+            <button class="btn btn-outline-primary btn-sm" id="strongBtn">
+                Load Strong Prompt
+            </button>
+            <button class="btn btn-outline-dark btn-sm" id="clearBtn">
+                Clear
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Prompt Input -->
+    <section class="card main-card mb-4">
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between flex-wrap mb-3">
+                <div>
+                    <h4 class="fw-bold mb-1">Your Prompt</h4>
+                    <p class="text-muted small mb-0">
+                        Enter your prompt below to check its quality.
+                    </p>
+                </div>
+                <span class="badge text-bg-light align-self-start">
+                    Live Analysis
+                </span>
+            </div>
+
+            <textarea
+                id="promptInput"
+                class="form-control prompt-input"
+                rows="8"
+                placeholder="Enter your AI prompt here..."
+                aria-label="Enter your prompt"
+            ></textarea>
+
+            <div class="d-flex justify-content-between flex-wrap mt-2">
+                <small class="text-muted">
+                    Your text stays in your browser.
+                </small>
+                <small class="text-muted" id="inputCount">
+                    0 words | 0 characters
+                </small>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-3">
+                <button class="btn btn-primary px-4" id="analyzeBtn">
+                    Analyze Prompt
+                </button>
+                <button class="btn btn-outline-primary" id="improveBtn">
+                    Improve My Prompt
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Metrics -->
+    <section class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card metric-card h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Prompt Quality Score</p>
+                    <div class="d-flex align-items-center gap-2">
+                        <h2 id="qualityScore" class="mb-0">--</h2>
+                        <span id="scoreLabel" class="badge text-bg-secondary">
+                            Not analyzed
+                        </span>
+                    </div>
+                    <div class="progress mt-3" role="progressbar"
+                         aria-label="Prompt quality score">
+                        <div id="scoreBar" class="progress-bar"
+                             style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card metric-card h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Word Count</p>
+                    <h2 id="wordCount" class="mb-0">0</h2>
+                    <small class="text-muted">Words in your prompt</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card metric-card h-100">
+                <div class="card-body">
+                    <p class="text-muted mb-1">Estimated Tokens</p>
+                    <h2 id="tokenCount" class="mb-0">0</h2>
+                    <small class="text-muted">Approximately words × 1.3</small>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Diagnostics -->
+    <section class="card main-card mb-4">
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <h4 class="fw-bold mb-1">Prompt Diagnostics</h4>
+                    <p class="text-muted small mb-0">
+                        Problems detected in your prompt.
+                    </p>
+                </div>
+                <span class="badge text-bg-danger" id="flagCount">
+                    0 Issues
+                </span>
+            </div>
+
+            <div id="diagnostics">
+                <div class="empty-state text-center py-5">
+                    <div class="empty-icon">✦</div>
+                    <h5>Ready to analyze</h5>
+                    <p class="text-muted mb-0">
+                        Enter a prompt to see your results here.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Highlighted Prompt -->
+    <section class="card main-card mb-4">
+        <div class="card-body p-4">
+            <h4 class="fw-bold mb-1">Highlighted Prompt</h4>
+            <p class="text-muted small">
+                Review the words and phrases that triggered diagnostics.
+            </p>
+
+            <div id="highlightedPrompt" class="highlight-area">
+                Your prompt will appear here.
+            </div>
+
+            <div class="mt-3 small">
+                <span class="highlight-legend vague-legend">Vague language</span>
+                <span class="highlight-legend filler-legend">Filler</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Improved Prompt -->
+    <section class="card main-card mb-5">
+        <div class="card-body p-4">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <div>
+                    <h4 class="fw-bold mb-1">Improved Prompt</h4>
+                    <p class="text-muted small">
+                        Use the recommendations to create a clearer prompt.
+                    </p>
+                </div>
+                <button class="btn btn-outline-primary btn-sm"
+                        id="copyBtn">
+                    Copy Improved Prompt
+                </button>
+            </div>
+
+            <textarea
+                id="improvedPrompt"
+                class="form-control improved-input mt-3"
+                rows="7"
+                placeholder="Your improved prompt will appear here..."
+                aria-label="Improved prompt"
+            ></textarea>
+
+            <small class="text-muted d-block mt-2">
+                You can edit the improved prompt before copying it.
+            </small>
+        </div>
+    </section>
+
+    <!-- Educational Information -->
+    <section class="mb-5">
+        <h3 class="fw-bold mb-3">What Does Prompt Doctor Check?</h3>
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <div class="card rule-card h-100">
+                    <div class="card-body">
+                        <span class="rule-number">01</span>
+                        <h5>Vague Language</h5>
+                        <p>Finds unclear words that do not give the AI specific directions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card rule-card h-100">
+                    <div class="card-body">
+                        <span class="rule-number">02</span>
+                        <h5>Conversational Filler</h5>
+                        <p>Identifies unnecessary words that make instructions longer without adding meaning.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card rule-card h-100">
+                    <div class="card-body">
+                        <span class="rule-number">03</span>
+                        <h5>Missing Output Format</h5>
+                        <p>Checks whether the prompt explains how the answer should be organized.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card rule-card h-100">
+                    <div class="card-body">
+                        <span class="rule-number">04</span>
+                        <h5>Missing Context</h5>
+                        <p>Looks for background information, audience, and role instructions.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card rule-card h-100">
+                    <div class="card-body">
+                        <span class="rule-number">05</span>
+                        <h5>Negative Instructions</h5>
+                        <p>Identifies instructions that explain what to avoid instead of what to do.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card rule-card h-100">
+                    <div class="card-body">
+                        <span class="rule-number">06</span>
+                        <h5>Conflicting Instructions</h5>
+                        <p>Finds directions that may contradict one another and confuse the AI.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer class="text-center py-4">
+    <p class="mb-1 fw-semibold">Prompt Doctor</p>
+    <small>Built with HTML, CSS, JavaScript, and Bootstrap 5.</small>
+    <br>
+    <small>All prompt analysis happens locally in your browser.</small>
+</footer>
+
+<script src="rules.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

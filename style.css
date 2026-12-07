@@ -1,0 +1,260 @@
+
+/* General Page Styling */
+
+body {
+    background-color: #f4f6fb;
+    color: #202b3c;
+    font-family: Arial, sans-serif;
+}
+
+/* Navigation */
+
+.navbar {
+    background-color: #101c32;
+    padding: 16px 0;
+}
+
+.navbar-brand {
+    font-size: 22px;
+}
+
+.brand-icon {
+    color: #64a5ff;
+}
+
+/* Hero Section */
+
+.hero-section {
+    background: linear-gradient(135deg, #101c32, #203e68);
+    color: white;
+    padding: 65px 20px;
+}
+
+.hero-section h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+}
+
+.hero-section h1 span {
+    color: #72aaff;
+}
+
+.hero-section p {
+    color: #cbd7e8;
+    max-width: 600px;
+    margin: 15px auto 0;
+    line-height: 1.7;
+}
+
+.hero-badge {
+    background-color: #294d79;
+    color: #cfe3ff;
+    padding: 9px 15px;
+}
+
+/* Cards */
+
+.main-card,
+.metric-card,
+.rule-card {
+    border: none;
+    border-radius: 13px;
+    box-shadow: 0 4px 18px rgba(20, 40, 70, 0.06);
+}
+
+.metric-card {
+    border-left: 4px solid #397de0;
+}
+
+.metric-card h2 {
+    font-size: 32px;
+    font-weight: 750;
+    color: #19365e;
+}
+
+.rule-card {
+    transition: transform 0.2s;
+}
+
+.rule-card:hover {
+    transform: translateY(-4px);
+}
+
+.rule-card p {
+    color: #697586;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.rule-number {
+    color: #397de0;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.rule-card h5 {
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* Prompt Input */
+
+.prompt-input,
+.improved-input {
+    border: 1px solid #d9e0ea;
+    background-color: #fafbfd;
+    padding: 15px;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+.prompt-input:focus,
+.improved-input:focus {
+    border-color: #397de0;
+    box-shadow: 0 0 0 3px rgba(57, 125, 224, 0.12);
+}
+
+/* Buttons */
+
+.btn-primary {
+    background-color: #2868c7;
+    border-color: #2868c7;
+}
+
+.btn-primary:hover {
+    background-color: #1b4e99;
+    border-color: #1b4e99;
+}
+
+/* Progress Bar */
+
+.progress {
+    height: 9px;
+    border-radius: 10px;
+    background-color: #e7ebf2;
+}
+
+.progress-bar {
+    background-color: #397de0;
+    transition: width 0.3s;
+}
+
+/* Empty State */
+
+.empty-icon {
+    color: #397de0;
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+/* Diagnostic Cards */
+
+.diagnostic-card {
+    border-left: 4px solid #e4a23a;
+    background: #fffaf0;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+
+.diagnostic-card.severity-high {
+    border-left-color: #dc5555;
+    background: #fff5f5;
+}
+
+.diagnostic-card.severity-medium {
+    border-left-color: #e4a23a;
+}
+
+.diagnostic-card h6 {
+    font-weight: bold;
+}
+
+.diagnostic-card p {
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.diagnostic-card .suggestion {
+    background: white;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+/* Highlighted Prompt */
+
+.highlight-area {
+    background: #f8faff;
+    border: 1px solid #dce4f0;
+    border-radius: 8px;
+    padding: 18px;
+    min-height: 100px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.highlight-area mark {
+    padding: 3px 2px;
+    border-radius: 4px;
+}
+
+mark.vague {
+    background-color: #ffe3a8;
+}
+
+mark.filler {
+    background-color: #d8e8ff;
+}
+
+mark.other {
+    background-color: #ffd6d6;
+}
+
+.highlight-legend {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 5px;
+    margin-right: 5px;
+    margin-bottom: 5px;
+}
+
+.vague-legend {
+    background: #ffe3a8;
+}
+
+.filler-legend {
+    background: #d8e8ff;
+}
+
+/* Footer */
+
+footer {
+    background-color: #101c32;
+    color: #cbd7e8;
+}
+
+footer small {
+    color: #9eafc7;
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 576px) {
+    .hero-section {
+        padding: 45px 15px;
+    }
+
+    .hero-section h1 {
+        font-size: 34px;
+    }
+
+    .main-card .card-body {
+        padding: 20px !important;
+    }
+
+    .metric-card h2 {
+        font-size: 27px;
+    }
+}
